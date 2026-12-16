@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Practica intervalos · A Guía Musical</title>
+<title>Canta as melodías · A Guía Musical</title>
 <style>
 :root{
  color-scheme:light;--ink:#29343a;--muted:#67737a;--border:#dce7df;--green:#26774c;--greenbg:#e3f3e7;
@@ -470,12 +470,11 @@ summary{font-weight:700;color:#386044}
 .platform-stage .pitch-character{transform:translate(-50%,-50%)}
 @media(max-width:520px){.platform-stage .pitch-field{inset:41px 9px 49px 41px}.platform-stage .tile-note{width:min(100%,45px)}.platform-stage .tile-mark{top:26px}}
 
-.selection-hint{margin:5px 0 8px;padding:7px 9px;border-radius:8px;background:#fff7df;color:#705221;font-size:12px;line-height:1.35}
 </style>
 </head>
 <body>
 <main class="app">
-<section class="exercise" aria-label="Practica intervalos">
+<section class="exercise" aria-label="Canta as melodías">
 <header>
 <svg class="agm-title-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
@@ -498,21 +497,18 @@ summary{font-weight:700;color:#386044}
  <path d="M56.6 34.6V22.3l4 2.5" stroke="#c98a2c" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
  <ellipse cx="53.5" cy="35.6" rx="3.8" ry="2.8" transform="rotate(-18 53.5 35.6)" fill="#f1cf57" stroke="#c98a2c" stroke-width="1.2"/>
 </svg>
-<h1>Practica intervalos</h1>
+<h1>Canta as melodías</h1>
 <button type="button" class="agm-btn fullscreen" id="fullscreen" hidden>Pantalla completa</button></header>
 <div class="segment" role="group" aria-label="Modalidade do reto">
  <button id="listen" aria-pressed="true" type="button">Escoita e canta</button>
  <button id="read" aria-pressed="false" type="button">Le e canta</button>
 </div>
 <div class="challenge-controls">
- <label>Nota de inicio<select id="firstNote"><option value="60" selected>Do₄</option></select></label>
- <label>Intervalo<select id="interval"><option value="2">Segunda</option><option value="3" selected>Terceira</option><option value="4">Cuarta</option><option value="5">Quinta</option><option value="6">Sexta</option><option value="7">Sétima</option><option value="8">Oitava</option></select></label>
- <label>Sentido<select id="direction"><option value="up" selected>Ascendente</option><option value="down">Descendente</option></select></label>
+ <label>Número de notas<select id="length"><option value="2">2 notas</option><option value="3" selected>3 notas</option><option value="4">4 notas</option></select></label>
  <label>Sílaba para cantar<select id="syllable"><option value="notes" selected>Nome das notas</option><option>La</option><option>Ma</option><option>Mo</option><option>Mu</option><option>Lu</option><option>Na</option><option>No</option><option>Nu</option><option>Mi</option><option value="free">Vogal libre</option></select></label>
  <label>Rango da voz<select id="range" aria-label="Rango da voz"><optgroup label="Oitava 2"><option value="36">Do₂ – Do₃</option><option value="38">Re₂ – Re₃</option><option value="40">Mi₂ – Mi₃</option><option value="41">Fa₂ – Fa₃</option><option value="43">Sol₂ – Sol₃</option><option value="45">La₂ – La₃</option><option value="47">Si₂ – Si₃</option></optgroup><optgroup label="Oitava 3"><option value="48">Do₃ – Do₄</option><option value="50">Re₃ – Re₄</option><option value="52">Mi₃ – Mi₄</option><option value="53">Fa₃ – Fa₄</option><option value="55">Sol₃ – Sol₄</option><option value="57">La₃ – La₄</option><option value="59">Si₃ – Si₄</option></optgroup><optgroup label="Oitava 4"><option value="60" selected>Do₄ – Do₅</option><option value="62">Re₄ – Re₅</option><option value="64">Mi₄ – Mi₅</option><option value="65">Fa₄ – Fa₅</option><option value="67">Sol₄ – Sol₅</option><option value="69">La₄ – La₅</option><option value="71">Si₄ – Si₅</option></optgroup><optgroup label="Oitava 5"><option value="72">Do₅ – Do₆</option></optgroup></select></label>
 </div>
-<p id="selectionHint" class="selection-hint" role="status" hidden></p>
-<div class="challenge-header"><strong id="challengeLabel"></strong></div>
+<div class="challenge-header"><strong id="challengeLabel"></strong><button id="newChallenge" class="agm-btn" type="button">Novo reto</button></div>
 <div id="score" class="score" aria-live="polite"></div>
 <div class="challenge-actions">
  <button id="example" class="agm-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span id="exampleLabel">Escoitar o reto</span></button>
@@ -553,17 +549,17 @@ summary{font-weight:700;color:#386044}
 <p id="error" class="error" role="alert" hidden></p>
 <div id="micHelp" class="mic-help" hidden>
  <button type="button" id="retryMic" class="agm-btn">Solicitar permiso de novo</button>
- <a class="agm-btn" href="https://musiduca.github.io/laboratorio-de-sons/practica-intervalos/" target="_blank" rel="noopener noreferrer">Abrir nunha nova xanela</a>
+ <a class="agm-btn" href="https://musiduca.github.io/laboratorio-de-sons/canta-as-melodias/" target="_blank" rel="noopener noreferrer">Abrir nunha nova xanela</a>
  <p>Se o micrófono xa está bloqueado, preme a icona de permisos xunto ao enderezo do navegador e permite o acceso.</p>
 </div>
 <details>
 <summary>Como practicar?</summary>
 <ol>
- <li>Escolle un rango que resulte cómodo para a túa voz. Escolle a nota de inicio, o intervalo de segunda a oitava, o sentido e a sílaba que vas cantar. Só se ofrecen notas de inicio que permiten cantar o intervalo dentro do rango escollido. Por defecto, canta o nome das notas. A presecoita reproduce tons afinados; o xogo comproba a altura, non a pronuncia.</li>
+ <li>Escolle un rango que resulte cómodo para a túa voz. Escolle cantas notas queres cantar e a sílaba. Por defecto, canta o nome das notas. A presecoita reproduce tons afinados; o xogo comproba a altura, non a pronuncia.</li>
  <li>En <strong>Escoita e canta</strong> podes escoitar a secuencia completa. En <strong>Le e canta</strong> non hai exemplo completo. Nos dous casos, a nota inicial é opcional.</li>
  <li>Preme «Comezar reto» e canta a primeira nota suavemente. Leva a bóla á plataforma e mantén a nota afinada durante 0,6 segundos.</li>
  <li>Só avanzarás cando conquistes a plataforma: os glissandos sen deterse e as notas desafinadas non contan. Podes axustar a voz con calma, sen límite de tempo.</li>
- <li>Preme «Repetir» para volver cantar o mesmo intervalo ou cambia a nota de inicio, o intervalo ou o sentido para practicar outro.</li>
+ <li>Preme «Repetir» para volver cantar a mesma secuencia ou «Novo reto» para conseguir outra.</li>
 </ol>
 <p>O afinador considera afinada unha nota dentro de ±15 cents da súa altura. Non forces a voz; usa un rango e un volume cómodos.</p>
 <p class="privacy">O son do micrófono analízase no dispositivo. Non se grava nin se envía a ningún servidor.</p>
@@ -619,32 +615,38 @@ function buildScale(){
  }
 }
 function intervalPairs(){
- const notes=naturalNotes(),dist=+$('interval').value-1,d=$('direction').value==='down'?-1:1,pairs=[];
+ const notes=naturalNotes(),dist=+$('interval').value-1,dir=$('direction').value,pairs=[];
  for(let a=0;a<notes.length;a++){
-  const b=a+d*dist;if(b>=0&&b<notes.length)pairs.push([notes[a],notes[b]]);
+  for(const d of(dir==='up'?[1]:dir==='down'?[-1]:[1,-1])){
+   const b=a+d*dist;if(b>=0&&b<notes.length)pairs.push([notes[a],notes[b]]);
+  }
  }
  return pairs;
 }
 function updateStartOptions(){
- const select=$('firstNote'),previous=select.value;
- const allowed=[...new Set(intervalPairs().map(p=>p[0]))].sort((a,b)=>a-b);
+ if(LEVEL!==2)return;
+ const select=$('firstNote'),previous=select.value,pairs=intervalPairs();
+ const allowed=[...new Set(pairs.map(p=>p[0]))].sort((a,b)=>a-b);
  select.replaceChildren();
+ const any=document.createElement('option');any.value='any';any.textContent='Aleatoria';select.append(any);
  for(const m of allowed){const o=document.createElement('option');o.value=String(m);o.textContent=noteText(m);select.append(o)}
- const prior=previous!==''&&Number.isFinite(+previous)?+previous:60;
- let selected=prior;
- if(!allowed.includes(prior)){
-  const same=allowed.filter(m=>m%12===prior%12),candidates=same.length?same:allowed;
-  selected=candidates.slice().sort((a,b)=>Math.abs(a-prior)-Math.abs(b-prior))[0];
- }
- select.value=String(selected);
- const hint=$('selectionHint');hint.hidden=selected===prior;
- hint.textContent=selected===prior?'':'Nota de inicio axustada a '+noteText(selected)+' para que o intervalo caiba no rango escollido.';
+ select.value=allowed.includes(+previous)?previous:'any';
 }
 function generateSequence(){
- const first=+$('firstNote').value, pair=intervalPairs().find(p=>p[0]===first);
- return pair.slice();
+ if(LEVEL===2){
+  const first=$('firstNote').value,all=intervalPairs(),pairs=first==='any'?all:all.filter(p=>p[0]===+first);
+  let alternatives=pairs.filter(p=>p.join(',')!==sequence.join(','));
+  return choose(alternatives.length?alternatives:pairs).slice();
+ }
+ const notes=naturalNotes(),length=+$('length').value;
+ let seq;
+ for(let attempt=0;attempt<8;attempt++){
+  seq=[choose(notes)];
+  while(seq.length<length){seq.push(choose(notes.filter(n=>n!==seq[seq.length-1])))}
+  if(seq.join(',')!==sequence.join(','))break;
+ }
+ return seq;
 }
-
 // Código gráfico das partituras: Do, Re, Mi, Fa, Sol, La, Si e Do agudo.
 const SCORE_POS=[[5.79332, 18.08333], [35.75157, 18.08333], [65.60543, 18.08333], [95.45929, 18.08333], [5.79332, 76.33333], [35.75157, 76.33333], [65.60543, 76.33333], [95.45929, 76.33333]];
 const SCORE_INDEX={0:0,2:1,4:2,5:3,7:4,9:5,11:6};
@@ -664,8 +666,10 @@ function renderSequence(){
   const mark=document.createElement('small');mark.className='tile-mark';mark.textContent='—';
   tile.append(letter,mark);container.append(tile);
  });
- const iv=INTERVAL_NAMES[+$('interval').value],dir=sequence[1]>sequence[0]?'ascendente':'descendente';
- $('challengeLabel').textContent=iv+' '+dir;
+ if(LEVEL===2){
+  const iv=INTERVAL_NAMES[+$('interval').value],dir=sequence[1]>sequence[0]?'ascendente':'descendente';
+  $('challengeLabel').textContent=iv+' '+dir;
+ }else $('challengeLabel').textContent='';
  renderResults();
 }
 function renderResults(){
@@ -732,9 +736,12 @@ function setMode(m){
 }
 $('listen').addEventListener('click',()=>setMode('listen'));$('read').addEventListener('click',()=>setMode('read'));
 $('repeat').addEventListener('click',()=>{stopReference();resetAttempt()});
+$('newChallenge').addEventListener('click',newChallenge);
 $('range').addEventListener('change',newChallenge);
 $('syllable').addEventListener('change',updateSyllablePrompt);
-$('interval').addEventListener('change',newChallenge);$('direction').addEventListener('change',newChallenge);$('firstNote').addEventListener('change',newChallenge);
+if(LEVEL===2){
+ $('interval').addEventListener('change',newChallenge);$('direction').addEventListener('change',newChallenge);$('firstNote').addEventListener('change',newChallenge);
+}else $('length').addEventListener('change',newChallenge);
 
 function displayPitch(f,matched=false,stale=false){
  const m=hzToMidi(f),actual=Math.round(m),g=geometry(m),el=$('pitch');
